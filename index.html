@@ -7,12 +7,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
+
+    
 </head>
 <body>
 
-  <!-- AUDIO: poner archivo en /img/ y descomentar la línea source -->
+  <!-- AUDIO: archivo local si lo tenés, o dejalo comentado -->
   <audio id="audio-fondo" loop>
-    <!-- <source src="img/cancion.mp3" type="audio/mpeg"> -->
+    <source src="img/Mercedes Sosa - Como La Cigarra.mp4" type="video/mp4">
+    <source src="img/Mercedes Sosa - Como La Cigarra.mp3" type="audio/mpeg">
   </audio>
 
   <!-- ═══════════════ NAVBAR ═══════════════ -->
@@ -53,7 +56,6 @@
         Principales hechos del período dictatorial en Argentina.
         La versión completa se genera dinámicamente desde MySQL mediante PHP.
       </p>
-      <!-- Preview estático generado por script.js -->
       <div class="timeline" id="timeline-container"></div>
       <a href="php/linea_tiempo.php" class="btn" style="display:inline-block;margin-top:2.5rem;">
         Ver línea de tiempo completa (desde BD) →
@@ -68,28 +70,11 @@
       <h2 class="sec-titulo">Testimonios</h2>
       <div class="divisor"></div>
 
-      <!-- Preview estático generado por script.js -->
       <div class="testimonios-grid" id="testimonios-container"></div>
 
       <div style="margin-top:2rem;display:flex;gap:1.5rem;flex-wrap:wrap;">
         <a href="php/testimonios.php" class="btn">Ver todos los testimonios →</a>
         <a href="php/admin_testimonios.php" class="btn">+ Agregar testimonio</a>
-      </div>
-
-      <!-- Panel admin demo (sin BD) -->
-      <p class="form-titulo" style="margin-top:4rem;">
-        Demo — Agregar Testimonio (sin base de datos)
-      </p>
-      <div class="form-wrapper">
-        <div class="form-grupo">
-          <label for="fuente">Fuente / Nombre</label>
-          <input type="text" id="fuente" placeholder="Ej. Testimonio de María G., sobreviviente"/>
-        </div>
-        <div class="form-grupo">
-          <label for="texto">Texto del Testimonio</label>
-          <textarea id="texto" rows="5" placeholder="Fragmento del testimonio..."></textarea>
-        </div>
-        <button class="btn" id="btn-guardar-testimonio">Guardar (demo visual)</button>
       </div>
     </div>
   </section>
@@ -101,7 +86,7 @@
       <h2 class="sec-titulo">Multimedia</h2>
       <div class="divisor"></div>
 
-      <!-- Control de música -->
+      <!-- ── Control de música ── -->
       <div class="musica-bar">
         <button class="musica-btn" id="btn-musica" title="Reproducir / Pausar">▶</button>
         <div class="musica-info">
@@ -117,53 +102,123 @@
         </div>
       </div>
 
-      <!-- Galería de imágenes -->
-      <div class="galeria">
-        <div class="galeria-item">
-          <div class="galeria-placeholder">
-            <span class="galeria-icon">🖼</span>
-            Plaza de Mayo, 1977<br>Madres con pañuelos blancos
-            <img src="img/pañuelo blanco.jpg" alt="">
-          </div>
-        </div>
-        <div class="galeria-item">
-          <div class="galeria-placeholder">
-            <span class="galeria-icon">📰</span>
-            Diario La Nación<br>25 de marzo, 1976
-          </div>
-        </div>
-        <div class="galeria-item">
-          <div class="galeria-placeholder">
-            <span class="galeria-icon">🖼</span>
-            Marcha del 24 de Marzo<br>Buenos Aires, 1984
-          </div>
-        </div>
-        <div class="galeria-item">
-          <div class="galeria-placeholder">
-            <span class="galeria-icon">🏛</span>
-            ESMA — Espacio para<br>la Memoria
-          </div>
-        </div>
-        <div class="galeria-item">
-          <div class="galeria-placeholder">
-            <span class="galeria-icon">📷</span>
-            Abuelas de Plaza de Mayo<br>recuperando identidades
-          </div>
-        </div>
+      <!-- ── Escuchar en plataformas ── -->
+      <div class="musica-extra">
+        <a class="musica-enlace"
+           href="https://open.spotify.com/intl-es/track/4gZBUGO3IJMvRilvnOxCaK"
+           target="_blank" rel="noopener">
+          Escuchar en Spotify
+        </a>
+        <a class="musica-enlace"
+           href="https://www.youtube.com/results?search_query=Mercedes+Sosa+Como+la+Cigarra"
+           target="_blank" rel="noopener">
+          Buscar en YouTube
+        </a>
+        <a class="musica-enlace"
+           href="https://music.apple.com/search?term=Mercedes+Sosa+Como+la+Cigarra"
+           target="_blank" rel="noopener">
+          Apple Music
+        </a>
       </div>
 
-      <!-- Video YouTube embebido -->
+      <!-- ── Galería de imágenes reales ── -->
+      <div class="galeria">
+
+        <!-- Item grande — Pañuelos Plaza de Mayo -->
+        <div class="galeria-item" style="grid-column:span 2; grid-row:span 2;">
+          <img
+            src="img/pañuelo blanco.jpg"
+            alt="Madres de Plaza de Mayo con pañuelos blancos, 1977"
+            loading="lazy"
+          />
+          <div class="galeria-caption">Plaza de Mayo, 1977 · Madres con pañuelos blancos</div>
+        </div>
+
+        <!-- La Nación, 25 marzo 1976 -->
+        <div class="galeria-item">
+          <img
+            src="img/25mar1976.jpg"
+            alt="Diario La Nación, 25 de marzo de 1976"
+            loading="lazy"
+          />
+          <div class="galeria-caption">Diario La Nación · 25 de marzo, 1976</div>
+        </div>
+
+        <!-- Marcha 1984 -->
+        <div class="galeria-item">
+          <img
+            src="img/1984.jpg"
+            alt="Marcha del 24 de Marzo, Buenos Aires 1984"
+            loading="lazy"
+          />
+          <div class="galeria-caption">Marcha del 24 de Marzo · Buenos Aires, 1984</div>
+        </div>
+
+        <!-- ESMA -->
+        <div class="galeria-item">
+          <img
+            src="img/Esma.webp"
+            alt="ESMA — Espacio para la Memoria"
+            loading="lazy"
+          />
+          <div class="galeria-caption">ESMA · Espacio para la Memoria</div>
+        </div>
+
+        <!-- Protesta / Abuelas -->
+        <div class="galeria-item">
+          <img
+            src="img/protesta.jpg"
+            alt="Abuelas de Plaza de Mayo recuperando identidades"
+            loading="lazy"
+          />
+          <div class="galeria-caption">Abuelas de Plaza de Mayo · Recuperando identidades</div>
+        </div>
+
+        <!-- Juicio a las Juntas Militares -->
+        <div class="galeria-item">
+          <img src="img/juicio.jpg" alt="Juicio a las Juntas Militares, 1985" loading="lazy" />
+          <div class="galeria-caption">Juicio a las Juntas Militares · 1985</div>
+        </div>
+
+      </div>
+
+      <!-- ── Video: Memoria, Verdad y Justicia ── -->
       <p class="video-label">Documental recomendado</p>
-      <div class="video-wrapper">
+
+      <!-- Video embebido — Canal Encuentro / Archivo Público -->
+      <div class="video-wrapper" style="margin-bottom:0.75rem;">
         <iframe
-          src="https://www.youtube.com/embed/GlaeCD_bYBo"
-          title="Memoria — Canal Encuentro"
+          src="https://www.youtube-nocookie.com/embed/17vtPEkDcX8?rel=0&modestbranding=1"
+          title="Memoria, Verdad y Justicia — Canal Encuentro"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
       </div>
+
+      <!-- Si el iframe no carga, enlaces alternativos -->
+      <div class="video-alt-box">
+        <div class="video-alt-icon"></div>
+        <p class="video-alt-titulo">Memoria, Verdad y Justicia — Archivo educativo</p>
+        <p class="video-alt-desc">
+          Si el video no carga automáticamente, podés verlo directamente en estas plataformas:
+        </p>
+        <div class="video-links">
+          <a class="video-link"
+             href="https://www.youtube.com/results?search_query=Memoria+Verdad+Justicia+Canal+Encuentro"
+             target="_blank" rel="noopener">
+            ▶ Ver en YouTube · Canal Encuentro
+          </a>
+          <a class="video-link rojo"
+             href="https://www.argentina.gob.ar/derechoshumanos/anm"
+             target="_blank" rel="noopener">
+            🏛 Archivo Nacional de la Memoria
+          </a>
+        </div>
+      </div>
+
       <p class="video-caption">Canal Encuentro — "Memoria, Verdad y Justicia" · Archivo público educativo</p>
+
     </div>
   </section>
 
