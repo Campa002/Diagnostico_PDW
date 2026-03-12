@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voces de la Memoria — 50 Años del Golpe de Estado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- AUDIO: poner archivo en /img/ y descomentar la línea source -->
+  <audio id="audio-fondo" loop>
+    <!-- <source src="img/cancion.mp3" type="audio/mpeg"> -->
+  </audio>
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav>
+    <span class="nav-logo">24 · III · 1976</span>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="php/linea_tiempo.php">Línea de Tiempo</a></li>
+      <li><a href="php/testimonios.php">Testimonios</a></li>
+      <li><a href="#multimedia">Multimedia</a></li>
+      <li><a href="#acerca">Acerca de</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══════════════ INICIO / HERO ═══════════════ -->
+  <section id="inicio">
+    <div class="hero-bg"></div>
+    <p class="hero-fecha">24 de Marzo · Día Nacional de la Memoria por la Verdad y la Justicia</p>
+    <h1 class="hero-titulo">
+      Voces de la Memoria
+      <span>A 50 años del Golpe de Estado de 1976</span>
+    </h1>
+    <p class="hero-subtitulo">
+      Un espacio digital para preservar la memoria, honrar a las víctimas y
+      reafirmar el compromiso con la Democracia y los Derechos Humanos.
+    </p>
+    <div class="hero-linea"></div>
+    <div class="cifra" aria-hidden="true">50</div>
+  </section>
+
+  <!-- ═══════════════ LÍNEA DE TIEMPO ═══════════════ -->
+  <section id="linea-de-tiempo">
+    <div class="container">
+      <span class="sec-label">Historia · 1976—1983</span>
+      <h2 class="sec-titulo">Línea de Tiempo</h2>
+      <div class="divisor"></div>
+      <p class="sec-intro">
+        Principales hechos del período dictatorial en Argentina.
+        La versión completa se genera dinámicamente desde MySQL mediante PHP.
+      </p>
+      <!-- Preview estático generado por script.js -->
+      <div class="timeline" id="timeline-container"></div>
+      <a href="php/linea_tiempo.php" class="btn" style="display:inline-block;margin-top:2.5rem;">
+        Ver línea de tiempo completa (desde BD) →
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TESTIMONIOS ═══════════════ -->
+  <section id="testimonios">
+    <div class="container">
+      <span class="sec-label">Voces · Memoria Viva</span>
+      <h2 class="sec-titulo">Testimonios</h2>
+      <div class="divisor"></div>
+
+      <!-- Preview estático generado por script.js -->
+      <div class="testimonios-grid" id="testimonios-container"></div>
+
+      <div style="margin-top:2rem;display:flex;gap:1.5rem;flex-wrap:wrap;">
+        <a href="php/testimonios.php" class="btn">Ver todos los testimonios →</a>
+        <a href="php/admin_testimonios.php" class="btn">+ Agregar testimonio</a>
+      </div>
+
+      <!-- Panel admin demo (sin BD) -->
+      <p class="form-titulo" style="margin-top:4rem;">
+        Demo — Agregar Testimonio (sin base de datos)
+      </p>
+      <div class="form-wrapper">
+        <div class="form-grupo">
+          <label for="fuente">Fuente / Nombre</label>
+          <input type="text" id="fuente" placeholder="Ej. Testimonio de María G., sobreviviente"/>
+        </div>
+        <div class="form-grupo">
+          <label for="texto">Texto del Testimonio</label>
+          <textarea id="texto" rows="5" placeholder="Fragmento del testimonio..."></textarea>
+        </div>
+        <button class="btn" id="btn-guardar-testimonio">Guardar (demo visual)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MULTIMEDIA ═══════════════ -->
+  <section id="multimedia">
+    <div class="container">
+      <span class="sec-label">Imágenes · Archivo · Sonido</span>
+      <h2 class="sec-titulo">Multimedia</h2>
+      <div class="divisor"></div>
+
+      <!-- Control de música -->
+      <div class="musica-bar">
+        <button class="musica-btn" id="btn-musica" title="Reproducir / Pausar">▶</button>
+        <div class="musica-info">
+          <div class="musica-titulo">Mercedes Sosa — Como la Cigarra</div>
+          <div class="musica-autor">Música de la memoria</div>
+        </div>
+        <div class="musica-ondas" id="ondas">
+          <div class="onda"></div>
+          <div class="onda"></div>
+          <div class="onda"></div>
+          <div class="onda"></div>
+          <div class="onda"></div>
+        </div>
+      </div>
+
+      <!-- Galería de imágenes -->
+      <div class="galeria">
+        <div class="galeria-item">
+          <div class="galeria-placeholder">
+            <span class="galeria-icon">🖼</span>
+            Plaza de Mayo, 1977<br>Madres con pañuelos blancos
+            <img src="img/pañuelo blanco.jpg" alt="">
+          </div>
+        </div>
+        <div class="galeria-item">
+          <div class="galeria-placeholder">
+            <span class="galeria-icon">📰</span>
+            Diario La Nación<br>25 de marzo, 1976
+          </div>
+        </div>
+        <div class="galeria-item">
+          <div class="galeria-placeholder">
+            <span class="galeria-icon">🖼</span>
+            Marcha del 24 de Marzo<br>Buenos Aires, 1984
+          </div>
+        </div>
+        <div class="galeria-item">
+          <div class="galeria-placeholder">
+            <span class="galeria-icon">🏛</span>
+            ESMA — Espacio para<br>la Memoria
+          </div>
+        </div>
+        <div class="galeria-item">
+          <div class="galeria-placeholder">
+            <span class="galeria-icon">📷</span>
+            Abuelas de Plaza de Mayo<br>recuperando identidades
+          </div>
+        </div>
+      </div>
+
+      <!-- Video YouTube embebido -->
+      <p class="video-label">Documental recomendado</p>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/GlaeCD_bYBo"
+          title="Memoria — Canal Encuentro"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="video-caption">Canal Encuentro — "Memoria, Verdad y Justicia" · Archivo público educativo</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ACERCA DE / CONTACTO ═══════════════ -->
+  <section id="acerca">
+    <div class="container">
+      <span class="sec-label">Proyecto · Créditos · Contacto</span>
+      <h2 class="sec-titulo">Acerca de este Sitio</h2>
+      <div class="divisor"></div>
+
+      <p class="contacto-intro">
+        "Voces de la Memoria" es un proyecto educativo desarrollado en el marco de la materia
+        <em>Proyecto, Diseño e Implementación de Sitios Web Dinámicos</em> — 7° año,
+        Tecnicatura en Programación. Conmemora el 50° aniversario del golpe cívico-militar
+        del 24 de marzo de 1976.
+      </p>
+
+      <div class="acerca-grid">
+        <div>
+          <p class="acerca-subtitulo">Organizaciones de Derechos Humanos</p>
+          <ul class="lista-orgs">
+            <li>Madres de Plaza de Mayo</li>
+            <li>Abuelas de Plaza de Mayo</li>
+            <li>HIJOS (H.I.J.O.S.)</li>
+            <li>Centro de Estudios Legales y Sociales (CELS)</li>
+            <li>Familiares de Desaparecidos y Detenidos</li>
+            <li>Asociación Ex Detenidos Desaparecidos</li>
+            <li>Liga Argentina por los Derechos del Hombre</li>
+          </ul>
+        </div>
+        <div>
+          <p class="acerca-subtitulo">Fuentes y Bibliografía</p>
+          <ul class="lista-fuentes">
+            <li>CONADEP — <em>Nunca Más</em> (1984). EUDEBA.</li>
+            <li>Verbitsky, H. — <em>El Vuelo</em> (1995). Planeta.</li>
+            <li><a href="https://www.abuelas.org.ar" target="_blank">abuelas.org.ar</a></li>
+            <li><a href="https://www.madres.org" target="_blank">madres.org</a></li>
+            <li><a href="https://www.argentina.gob.ar/derechoshumanos" target="_blank">Secretaría de DDHH — Argentina.gob.ar</a></li>
+            <li><a href="https://www.argentina.gob.ar/anm" target="_blank">Archivo Nacional de la Memoria</a></li>
+            <li>Documental: <em>La Historia Oficial</em> (1985), dir. Luis Puenzo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Formulario de contacto -->
+      <div class="contacto-form">
+        <p class="acerca-subtitulo">Contacto del Equipo</p>
+        <div class="form-wrapper">
+          <div class="form-grupo">
+            <label for="nombre-contacto">Nombre</label>
+            <input type="text" id="nombre-contacto" placeholder="Tu nombre completo"/>
+          </div>
+          <div class="form-grupo">
+            <label for="email-contacto">Email</label>
+            <input type="email" id="email-contacto" placeholder="tu@email.com"/>
+          </div>
+          <div class="form-grupo">
+            <label for="msg-contacto">Mensaje</label>
+            <textarea id="msg-contacto" rows="4" placeholder="¿Tenés un testimonio para compartir?"></textarea>
+          </div>
+          <button class="btn" id="btn-contacto">Enviar Mensaje</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer>
+    <div class="footer-logo">Voces de la Memoria</div>
+    <div class="footer-sub">A 50 años del Golpe Cívico-Militar · 1976 — 2026</div>
+    <div class="footer-meta">
+      Proyecto educativo — Tecnicatura en Programación · 7° Año<br>
+      Prof. Jorge Fabián Siles Guzmán<br>
+      <span class="footer-lema">MEMORIA · VERDAD · JUSTICIA</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/script.js"></script>
+
+</body>
+</html>
