@@ -1,21 +1,4 @@
-/* ═══════════════════════════════════════════════════════════
-   js/script.js — Voces de la Memoria
-   ─────────────────────────────────────────────────────────
-   Este archivo maneja toda la lógica del frontend:
-   1. Preview estático de la línea de tiempo (index.html)
-   2. Preview estático de testimonios (index.html)
-   3. Formulario demo de testimonio (sin BD)
-   4. Control de música ▶/⏸
-   5. Formulario de contacto
-   6. Toast de notificaciones
-   7. Intersection Observer (animación scroll)
 
-   NOTA: La línea de tiempo y testimonios REALES
-   se cargan desde MySQL en:
-     php/linea_tiempo.php  → SELECT FROM eventos
-     php/testimonios.php   → SELECT FROM testimonios
-     php/admin_test...php  → INSERT INTO testimonios
-═══════════════════════════════════════════════════════════ */
 
 /* ─────────────────────────────────────────────────────────
    1. DATOS ESTÁTICOS — LÍNEA DE TIEMPO (preview)
@@ -145,7 +128,9 @@ function initFormContacto() {
   const btn = document.getElementById('btn-contacto');
   if (!btn) return;
 
-  btn.addEventListener('click', function () {
+  btn.addEventListener('click', function (e) {
+    e.preventDefault(); // Evitar comportamiento por defecto
+
     const nombre = document.getElementById('nombre-contacto')?.value.trim();
     const email  = document.getElementById('email-contacto')?.value.trim();
     const msg    = document.getElementById('msg-contacto')?.value.trim();
@@ -155,10 +140,53 @@ function initFormContacto() {
       return;
     }
 
-    mostrarToast('✓ Mensaje enviado. ¡Gracias!');
-    document.getElementById('nombre-contacto').value = '';
-    document.getElementById('email-contacto').value  = '';
-    document.getElementById('msg-contacto').value    = '';
+    // Preparar los datos para enviar vía POST
+    const formData = new FormData();
+    formData.append('nombre', nombre);
+    formData.append('email', email);
+    formData.append('mensaje', msg);
+
+    // Deshabilitar el botón mientras se envía
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    // Enviar a guardar_contacto.php usando fetch
+    fetch('php/guardar_contacto.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => {
+      console.log('Estado de respuesta:', response.status);
+      return response.text(); // Primero como texto para ver qué llega
+    })
+    .then(text => {
+      console.log('Respuesta del servidor:', text);
+      try {
+        const data = JSON.parse(text);
+        if (data.success) {
+          mostrarToast('✓ ' + data.message);
+          // Limpiar campos
+          document.getElementById('nombre-contacto').value = '';
+          document.getElementById('email-contacto').value  = '';
+          document.getElementById('msg-contacto').value    = '';
+        } else {
+          mostrarToast('⚠ ' + data.message);
+        }
+      } catch (error) {
+        console.error('Error parseando JSON:', error);
+        console.error('Texto recibido:', text);
+        mostrarToast('⚠ Error en la respuesta del servidor.');
+      }
+    })
+    .catch(error => {
+      console.error('Error en fetch:', error);
+      mostrarToast('⚠ Error al conectar con el servidor.');
+    })
+    .finally(() => {
+      // Reestablecer el botón
+      btn.disabled = false;
+      btn.textContent = 'Enviar Mensaje';
+    });
   });
 }
 

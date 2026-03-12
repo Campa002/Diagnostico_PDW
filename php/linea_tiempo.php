@@ -26,6 +26,8 @@ if (!$resultado) {
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=Source+Serif+4:opsz,wght@8..60,400&family=Courier+Prime&display=swap" rel="stylesheet">
   <!-- CSS sube un nivel desde /php/ -->
   <link rel="stylesheet" href="../css/estilos.css"/>
+  <link rel="shortcut icon" href="../img/logo.jpg" type="image/x-icon">
+
 </head>
 <body>
 

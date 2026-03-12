@@ -1,10 +1,4 @@
 <?php
-/*
- * includes/db_conexion.php
- * Conexión a MySQL con mysqli
- * Se incluye en todos los scripts PHP con require_once
- */
-
 define('DB_HOST',   'localhost');
 define('DB_USUARIO','root');
 define('DB_CLAVE',  '');            // vacío por defecto en XAMPP

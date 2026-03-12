@@ -25,6 +25,7 @@ $total = mysqli_num_rows($resultado);
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=Source+Serif+4:opsz,wght@8..60,400&family=Courier+Prime&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/estilos.css"/>
+  <link rel="shortcut icon" href="../img/logo.jpg" type="image/x-icon">
 </head>
 <body>
 

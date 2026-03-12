@@ -1,10 +1,4 @@
 <?php
-/*
- * includes/navbar.php
- * Navbar reutilizable — incluir con require_once
- * desde los archivos PHP en /php/
- * Las rutas usan ../ porque los PHP están en /php/
- */
 ?>
 <nav>
   <span class="nav-logo">24 · III · 1976</span>
